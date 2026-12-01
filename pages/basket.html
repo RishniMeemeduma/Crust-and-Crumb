@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crust and Crumb | Products</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <script src="../js/components.js" defer></script>
+</head>
+<body>
+
+<site-header></site-header>
+<main id="main" tabindex="-1">
+    <h1 tabindex="-1">Your basket</h1>
+
+    <p id="basket-empty">Your basket is empty. <a href="products.html">Browse our
+  products</a>.</p>
+
+    <table id="basket-table" hidden>
+      <caption>Items in your basket</caption>
+      <thead>
+        <tr>
+          <th scope="col">Item</th>
+          <th scope="col">Allergens</th>
+          <th scope="col">Quantity</th>
+          <th scope="col">Price</th>
+          <th scope="col"><span class="visually-hidden">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+      <tfoot>
+        <tr>
+          <th scope="row" colspan="3">Total</th>
+          <td id="basket-total"></td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <section id="basket-allergens" hidden aria-labelledby="allergens-heading">
+      <h2 id="allergens-heading">Allergens in this order</h2>
+      <p id="allergen-summary"></p>
+    </section>
+
+    <p id="basket-next" hidden><a href="checkout.html">Go to checkout</a></p>
+  </main>
+  
+<site-footer></site-footer>
+
+<script src="../js/script.js"></script>
+</body>
+</html>

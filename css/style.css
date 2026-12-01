@@ -10,8 +10,10 @@ header {
   border-bottom: 1px solid var(--color-border);
 }
 
-nav a {
-  margin-right: var(--space-lg);
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
 }
 
 nav a[aria-current="page"] {
@@ -20,22 +22,91 @@ nav a[aria-current="page"] {
   border-bottom: 2px solid currentColor;
 }
 
+/* Basket link in the header: clearly a target of at least 24x24px (2.5.8) */
+.basket-link {
+  display: inline-block;
+  margin-top: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  min-height: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-weight: bold;
+}
+
+/* ---------------------------------------------------------------------------
+   Product catalogue
+   Single column first; more columns only when each can be at least 16rem wide,
+   so nothing scrolls sideways at 320px or 400% zoom (1.4.10).
+   --------------------------------------------------------------------------- */
 .products {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-lg);
 }
 
+@media (min-width: 40rem) {
+  .products {
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+}
+
 .product {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
   border: 1px solid var(--color-border);
+  border-radius: var(--radius);
   background-color: var(--color-surface);
   padding: var(--space-md);
 }
 
-.product img {
-  width: 100%;
+.product h2 {
+  font-size: var(--font-size-md);
+  margin: 0;
 }
 
+.product img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  order: -1;                 /* photo above the heading visually; heading stays first in the DOM */
+}
+
+.product p {
+  margin: 0;
+}
+
+.product .allergens {
+  color: var(--color-text-muted);
+}
+
+/* One row per variant: label and price on the left, button on the right,
+   wrapping to two lines on narrow screens. */
+.product .variant {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+}
+
+.product p:not(.variant) + .variant {
+  margin-top: auto;          /* first variant row sits at the bottom so cards line up */
+}
+
+.product button {
+  margin-top: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Forms
+   --------------------------------------------------------------------------- */
 label {
   display: block;
   margin-top: var(--space-md);
@@ -57,12 +128,24 @@ footer {
   color: var(--color-text-muted);
 }
 
+.product-details-body {
+  display: flex;
+  flex-wrap: wrap;
 
+    .left-column {
+        width: 50%;
+        float: left;
 
-@media (min-width: 40rem) {
-  .products {
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  }
+        img {
+          order:initial;
+          width: 100%;
+          height: auto;
+          border-radius: var(--radius);
+        }
+    }
+    .right-column {
+        width: 50%;
+        float: right;
+    }
+   
 }
-
- 

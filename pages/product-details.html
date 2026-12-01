@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crust and Crumb | Products</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <script src="../js/components.js" defer></script>
+  <script src="../js/announce.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/product-details.js" defer></script>
+</head>
+<body>
+
+<site-header></site-header>
+
+  <main id="main" tabindex="-1">
+    <h1>Product Details</h1>
+    <p id="product-status">Loading product details…</p>
+    <div class="product-details" id="product-details">
+      <div class="product-details-body">
+        <div class="left-column" id="product-image"></div>
+        <div class="right-column" id="product-details-data"></div>
+    </div>
+  </main>
+
+<site-footer></site-footer>
+
+<script>
+  document.getElementById("test-add").addEventListener("click", function () {
+    var lines = ccData.readBasket();
+    lines.push({ productId: "p001", variantId: "p001-small", qty: 1 });
+    ccData.writeBasket(lines);
+    announce("Item added. " + lines.length + " items in your basket.");
+  });
+</script>
+</body>
+</html>
