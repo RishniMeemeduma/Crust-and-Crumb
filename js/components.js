@@ -18,6 +18,7 @@
   var NAV_LINKS = [
     { label: "Home",     href: "index.html" },
     { label: "Products", href: "pages/products.html" },
+    { label: "Cart",  href: "pages/cart.html" },
     { label: "Contact",  href: "pages/contact.html" }
   ];
 
@@ -43,7 +44,10 @@
         '  <nav aria-label="Main">\n' +
         "      " + links + "\n" +
         "  </nav>\n" +
+        '  <a class="basket-link" href="' + SITE_ROOT + 'pages/basket.html">Cart, <span class="basket-count">0</span> items</a>\n' +
         "</header>";
+
+      updateBasketCount();
     }
   }
 
@@ -55,6 +59,26 @@
         "</footer>";
     }
   }
+
+  // Basket count in the header. Reads localStorage directly so the header
+  // has no dependency on data.js and works on every page.
+  function basketItemCount() {
+    try {
+      var lines = JSON.parse(localStorage.getItem("cc_basket") || "[]");
+      return lines.reduce(function (sum, line) { return sum + (line.qty || 0); }, 0);
+    } catch (error) {
+      return 0;
+    }
+  }
+
+  function updateBasketCount() {
+    var countElement = document.querySelector(".basket-count");
+    if (countElement) {
+      countElement.textContent = String(basketItemCount());
+    }
+  }
+
+  document.addEventListener("cc:basket-updated", updateBasketCount);
 
   customElements.define("site-header", SiteHeader);
   customElements.define("site-footer", SiteFooter);

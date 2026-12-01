@@ -142,3 +142,11 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] {
       scroll-behavior: auto !important;
     }
   }
+/* Disabled controls look unavailable, with the reason given in their text
+   rather than by colour alone (1.4.1). */
+button:disabled {
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+}
