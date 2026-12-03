@@ -8,6 +8,7 @@
   <title>Crust &amp; Crumb | Home</title>
 
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/home.css">
   <script src="js/components.js" defer></script>
 </head>
 
@@ -17,7 +18,8 @@
 
   <main id="main" tabindex="-1">
 
-    <section aria-labelledby="welcome-heading">
+    <section class="home-hero"
+         aria-labelledby="welcome-heading">
       <h1 id="welcome-heading">
         Welcome to Crust &amp; Crumb
       </h1>
@@ -33,13 +35,14 @@
       </p>
 
       <p>
-        <a href="pages/products.html">
+        <a class="home-button" href="pages/products.html">
           Browse our products
         </a>
       </p>
     </section>
 
-    <section aria-labelledby="bakes-heading">
+    <section class="home-section"
+         aria-labelledby="bakes-heading">
       <h2 id="bakes-heading">Today's Bakes</h2>
 
       <p>
@@ -47,7 +50,8 @@
       </p>
     </section>
 
-    <section aria-labelledby="allergen-heading">
+    <section class="home-section"
+         aria-labelledby="allergen-heading">
       <h2 id="allergen-heading">
         Allergen Information
       </h2>
@@ -60,7 +64,8 @@
       </p>
     </section>
 
-    <section aria-labelledby="collection-heading">
+    <section class="home-section"
+         aria-labelledby="collection-heading">
       <h2 id="collection-heading">
         How Click and Collect Works
       </h2>
@@ -73,11 +78,11 @@
       </ol>
     </section>
 
-    <p>
+    <p class="home-notice">
       This website is an educational prototype.
       No real orders or payments are processed.
     </p>
-
+      
   </main>
 
   <site-footer></site-footer>
