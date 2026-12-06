@@ -65,6 +65,29 @@
         return product;
       });
     }
+    // Every allergen a product contains or may contain, as a list of names.
+  function allergenNames(product) {
+    var names = Object.keys(product.allergens || {}).filter(function (name) {
+      return product.allergens[name];
+    });
+    return names.concat(product.mayContain || []);
+  }
+
+  // A same-category, in-stock product that adds no new allergen, or null.
+  function findSubstitute(original, products) {
+    var allowed = allergenNames(original);
+    return products.find(function (candidate) {
+      if (candidate.id === original.id || candidate.category !== original.category) {
+        return false;
+      }
+      var inStock = candidate.variants.some(function (v) { return v.stock > 0; });
+      var safe = allergenNames(candidate).every(function (name) {
+        return allowed.indexOf(name) !== -1;
+      });
+      return inStock && safe;
+    }) || null;
+  }
+
 
     window.ccData = {
 			SITE_ROOT: SITE_ROOT,
@@ -73,6 +96,8 @@
 			readBasket: readBasket,
 			writeBasket: writeBasket,
 			formatPrice: formatPrice,
-			loadProductDetails: loadProductDetails
+			loadProductDetails: loadProductDetails,
+			allergenNames: allergenNames,
+			findSubstitute: findSubstitute
     };
   })();

@@ -31,6 +31,11 @@
     order.lines.forEach(function(line) {
         var item = document.createElement("li");
         item.textContent = line.qty + " x " + line.name + ", "+line.label+ " ("+data.formatPrice(line.lineTotal)+")";
+        if (line.allowSubstitute) {
+            item.textContent += " If unavailable: " + line.substituteName + ".";
+        } else {
+            item.textContent += " No substitute: we will remove it if unavailable.";
+        }
         list.appendChild(item);
     });
 
