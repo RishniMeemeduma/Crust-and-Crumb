@@ -56,6 +56,7 @@
       this.innerHTML =
         "<footer>\n" +
         "  <p>" + SITE_NAME + "</p>\n" +
+        '  <p><a href="' + SITE_ROOT + 'pages/privacy.html">Privacy notice</a></p>\n' +
         "</footer>";
     }
   }
