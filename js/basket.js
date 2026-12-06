@@ -54,7 +54,11 @@
         var actions = document.createElement("td");
         var removeButton = document.createElement("button");
         removeButton.type = "button";
-        removeButton.textContent = "Remove " + product.name;
+        removeButton.textContent = "Remove";
+        var hiddenName = document.createElement("span");
+        hiddenName.className = "visually-hidden";
+        hiddenName.textContent = ": " + product.name + ", " + variant.label;
+        removeButton.appendChild(hiddenName);
         removeButton.addEventListener("click", function () {
           removeLine(index, product.name, products);
         });

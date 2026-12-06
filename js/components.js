@@ -18,7 +18,7 @@
   var NAV_LINKS = [
     { label: "Home",     href: "index.html" },
     { label: "Products", href: "pages/products.html" },
-    { label: "Cart",  href: "pages/cart.html" },
+    { label: "Cart",  href: "pages/basket.html" },
     { label: "Contact",  href: "pages/contact.html" }
   ];
 
