@@ -148,6 +148,8 @@
         var lines = data.readBasket();
         var tbody = document.querySelector("#review-table tbody");
         tbody.textContent = "";
+        var subList = document.getElementById("substitution-list");
+        subList.textContent = "";
         reviewLines = [];
         reviewAllergens = [];
         reviewTotal = 0;
@@ -163,6 +165,32 @@
             reviewLines.push({
                 productId: product.id, variantId: variant.id, name: product.name, label: variant.label, qty: line.qty, unitPrice: variant.price, lineTotal: lineTotal
             });
+
+            var reviewLine = reviewLines[reviewLines.length - 1];
+            var substitute = data.findSubstitute(product, products);
+
+            if (substitute) {
+                reviewLine.substituteName = substitute.name;
+
+                var wrapper = document.createElement("div");
+                wrapper.className = "radio";
+
+                var box = document.createElement("input");
+                box.type = "checkbox";
+                box.id = "sub-" + variant.id;
+
+                var label = document.createElement("label");
+                label.htmlFor = box.id;
+                label.textContent = "If " + product.name + " is unavailable, replace it with " + substitute.name + ".";
+
+                wrapper.appendChild(box);
+                wrapper.appendChild(label);
+                subList.appendChild(wrapper);
+            } else {
+                var note = document.createElement("p");
+                note.textContent = product.name + ": no substitute offered. If it is unavailable we will remove it from your order.";
+                subList.appendChild(note);
+            }
 
             Object.keys(product.allergens || {}).forEach(function (name) {
                 if (product.allergens[name]) {
@@ -287,6 +315,11 @@
         }
 
         var checkout = JSON.parse(sessionStorage.getItem("cc-checkout") || "{}");
+        reviewLines.forEach(function (line) {
+            var box = document.getElementById("sub-" + line.variantId);
+            line.allowSubstitute = Boolean(box && box.checked);
+        });
+
         var order = {
             reference: "CC-" + Date.now().toString(36).toUpperCase(),
             placedAt: new Date().toISOString(),
