@@ -5,7 +5,7 @@
     var order = null;
 
     try {
-        order = JSON.parse(localStorage.getItem("cc_order") || "null");
+        order = JSON.parse(localStorage.getItem("cc-order") || "null");
     } catch (e) {
         console.error("Error parsing order data:", e);
         order = null;
@@ -30,7 +30,7 @@
     var list = document.getElementById("confirm-lines");
     order.lines.forEach(function(line) {
         var item = document.createElement("li");
-        item.textContent = line.qty + " x " + line.name + ", "+line.label+ " ("+data.formatPrice(line.price)+")";
+        item.textContent = line.qty + " x " + line.name + ", "+line.label+ " ("+data.formatPrice(line.lineTotal)+")";
         list.appendChild(item);
     });
 
@@ -39,7 +39,7 @@
     heading.focus();
 
     document.getElementById("clear-order").addEventListener("click", function() {
-        localStorage.removeItem("cc_order");
+        localStorage.removeItem("cc-order");
         showEmpty("Your details have been cleared.");
     });
 })();
