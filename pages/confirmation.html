@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crust and Crumb | Order Confirmation</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <script src="../js/components.js" defer></script>
+    <script src="../js/announce.js" defer></script>
+    <script src="../js/data.js" defer></script>
+    <script src="../js/confirmation.js" defer></script>
+</head>
+
+<body>
+
+    <site-header></site-header>
+    <main id="main" tabindex="-1">
+    <h1 id="confirm-heading" tabindex="-1">Your order is confirmed</h1>
+    <p>Order reference <strong id="confirm-reference"></strong>.</p>
+    <p id="confirm-slot"></p>
+    <p id="confirm-contact"></p>
+
+    <h2>What you ordered</h2>
+    <ul id="confirm-lines"></ul>
+    <p id="confirm-total"></p>
+
+    <h2>Allergens in this order</h2>
+    <p id="confirm-allergens"></p>
+
+    <p class="demo-notice">This is a demonstration site. Your order has been saved in this
+  browser only and has not been sent to the shop.</p>
+
+    <p>
+      <button type="button" id="clear-order">Clear my details from this browser</button>
+      <a href="products.html">Back to products</a>
+    </p>
+  </main>
+    <site-footer></site-footer>
+
+</body>
+
+</html>
