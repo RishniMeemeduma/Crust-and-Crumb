@@ -19,7 +19,23 @@
         lines.push({ productId: product.id, variantId: variant.id, qty: 1 });
       }
       data.writeBasket(lines);
-      window.announce(product.name + ", " + variant.label + " added to your basket.");
+      var qty = existing ? existing.qty : 1;
+      // Spoken confirmation (4.1.3). The count badge inside the button is visual
+      // only, because live regions inside buttons are not reliably announced.
+      window.announce(product.name + ", " + variant.label + " added. " + qty + " in basket.");
+    }
+
+    // Make every count badge match the basket in storage. Runs after the
+    // cards are drawn and again whenever the basket changes.
+    function refreshCounts() {
+      var lines = data.readBasket();
+      var badges = document.querySelectorAll(".count-badge");
+      badges.forEach(function (badge) {
+        var line = lines.find(function (l) { return l.variantId === badge.getAttribute("data-variant"); });
+        badge.textContent = line ? String(line.qty) : "";
+        // The hidden suffix turns "2" into "2 in basket" for screen readers.
+        badge.nextSibling.textContent = line ? " in basket" : "";
+      });
     }
 
     function renderProduct(product) {
@@ -58,9 +74,6 @@
         // and the visible text is the start of the accessible name (2.5.3).
         var button = document.createElement("button");
         button.type = "button";
-        var hiddenDetail = document.createElement("span");
-        hiddenDetail.className = "visually-hidden";
-        hiddenDetail.textContent = ": " + product.name + ", " + variant.label;
         if (variant.stock > 0) {
           button.textContent = "Add to basket";
           button.addEventListener("click", function () { addToBasket(product, variant); });
@@ -68,7 +81,23 @@
           button.textContent = "Out of stock";
           button.disabled = true;
         }
+
+        // Count badge inside the button: visible number, hidden " in basket"
+        // suffix. Both empty until the size is in the basket. Accessible name
+        // becomes "Add to basket 2 in basket: Seeded sourdough loaf, Small (400g)".
+        var badge = document.createElement("span");
+        badge.className = "count-badge";
+        badge.setAttribute("data-variant", variant.id);
+        var badgeSuffix = document.createElement("span");
+        badgeSuffix.className = "visually-hidden";
+        button.appendChild(badge);
+        button.appendChild(badgeSuffix);
+
+        var hiddenDetail = document.createElement("span");
+        hiddenDetail.className = "visually-hidden";
+        hiddenDetail.textContent = ": " + product.name + ", " + variant.label;
         button.appendChild(hiddenDetail);
+
         row.appendChild(button);
         item.appendChild(row);
       });
@@ -79,7 +108,11 @@
     data.loadProducts().then(function (products) {
       status.hidden = true;
       products.forEach(renderProduct);
+      refreshCounts();
     }).catch(function () {
-      status.textContent = "We could not load the products. If you opened this page from a file, run it from a local server (see the README).";
+      status.textContent = "We could not load the products. Please try again later.";
     });
+
+    // writeBasket() fires this event every time the basket is saved.
+    document.addEventListener("cc:basket-updated", refreshCounts);
   })();
