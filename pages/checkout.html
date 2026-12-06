@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crust and Crumb | Checkout</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <script src="../js/components.js" defer></script>
+    <script src="../js/announce.js" defer></script>
+    <script src="../js/data.js" defer></script>
+    <script src="../js/checkout.js" defer></script>
+</head>
+
+<body>
+
+    <site-header></site-header>
+    <main id="main" tabindex="-1">
+        <h1>Checkout</h1>
+
+        <ol class="steps" aria-label="Checkout progress">
+            <li aria-current="step">Your details</li>
+            <li>Collection slot</li>
+            <li>Review and pay</li>
+        </ol>
+
+        <section id="step-contact">
+            <h2 id="heading-contact" tabindex="-1">Step 1 of 3: Your details</h2>
+
+            <div id="summary-contact" class="error-summary" tabindex="-1" hidden>
+                <h3>There is a problem</h3>
+                <ul></ul>
+            </div>
+
+            <form id="form-contact" novalidate>
+                <label for="name">Full name <span class="text-danger">*</span></label>
+                <p id="name-error" class="error" hidden></p>
+                <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-hint">
+
+                <label for="phone">Phone number <span class="text-danger">*</span></label>
+                <p id="phone-error" class="error" hidden></p>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-hint">
+
+                <label for="email">Email address <span class="text-danger">*</span></label>
+                <p id="email-error" class="error" hidden></p>
+                <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-hint">
+
+                <button type="submit">Continue</button>
+            </form>
+        </section>
+
+        <section id="step-slot" hidden>
+            <h2 id="heading-slot" tabindex="-1">Step 2 of 3: Collection slot</h2>
+            <p>Choose when you will collect your order. Slots are one hour long.</p>
+
+            <div id="summary-slot" class="error-summary" tabindex="-1" hidden>
+                <h3>There is a problem</h3>
+                <ul></ul>
+            </div>
+
+            <form id="form-slot" novalidate>
+                <p id="slot-error" class="error" hidden></p>
+                <div id="slot-groups"></div>
+                <button type="button" id="back-to-contact">Back</button>
+                <button type="submit">Continue</button>
+            </form>
+        </section>
+
+        <section id="step-review" hidden>
+            <h2 id="heading-review" tabindex="-1">Step 3 of 3: Review and pay</h2>
+
+            <h3>Your order</h3>
+            <table id="review-table">
+                <caption>Items you are ordering</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Item</th>
+                        <th scope="col">Quantity</th>
+                        <th scope="col">Price</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                    <tr>
+                        <th scope="row" colspan="2">Total to pay at collection</th>
+                        <td id="review-total"></td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <h3>Allergens in this order</h3>
+            <p id="review-allergens"></p>
+
+            <h3>Collection</h3>
+            <p id="review-slot"></p>
+
+            <h3>Your details</h3>
+            <p id="review-contact"></p>
+            <p><button type="button" id="back-to-contact-from-review">Change details</button>
+                <button type="button" id="back-to-slot">Change slot</button>
+            </p>
+
+            <div id="summary-payment" class="error-summary" tabindex="-1" hidden>
+                <h3>There is a problem</h3>
+                <ul></ul>
+            </div>
+
+            <form id="form-payment" novalidate>
+                <fieldset>
+                    <legend>Payment</legend>
+                    <p class="demo-notice"><strong>Demo only.</strong> This is a prototype. Do not enter a real card.
+                        Use 4242 4242 4242
+                        4242 with any future date and any three digits. Nothing you type here is stored or sent
+                        anywhere.</p>
+
+                    <label for="card-name">Name on card</label>
+                    <p id="card-name-error" class="error" hidden></p>
+                    <input id="card-name" type="text" autocomplete="cc-name" aria-describedby="card-name-hint">
+                    <p id="card-name-hint" class="visually-hidden">As printed on the card.</p>
+
+                    <label for="card-number">Card number</label>
+                    <p id="card-number-error" class="error" hidden></p>
+                    <input id="card-number" type="text" inputmode="numeric" autocomplete="cc-number"
+                        aria-describedby="card-number-hint">
+                    <p id="card-number-hint" class="hint">16 digits, spaces allowed.</p>
+
+                    <label for="card-expiry">Expiry date</label>
+                    <p id="card-expiry-error" class="error" hidden></p>
+                    <input id="card-expiry" type="text" inputmode="numeric" autocomplete="cc-exp"
+                        aria-describedby="card-expiry-hint">
+                    <p id="card-expiry-hint" class="hint">Month and year, for example 09/28.</p>
+
+                    <label for="card-cvc">Security code</label>
+                    <p id="card-cvc-error" class="error" hidden></p>
+                    <input id="card-cvc" type="text" inputmode="numeric" autocomplete="cc-csc"
+                        aria-describedby="card-cvc-hint">
+                    <p id="card-cvc-hint" class="hint">The 3 digits on the back of the card.</p>
+                </fieldset>
+
+                <button type="submit">Place order</button>
+            </form>
+        </section>
+    </main>
+    <site-footer></site-footer>
+
+</body>
+
+</html>

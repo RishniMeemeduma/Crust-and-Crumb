@@ -1,30 +1,41 @@
 (function () {
     var SITE_ROOT = document.currentScript.src.replace(/js\/data\.js(\?.*)?$/, "");
-    var productsPromise = null;
+    // One cached promise per data file, so each file is loaded at most once per page.
+    var dataPromises = {};
+
+    // Loads data/<fileName> by adding a <script> tag, which works from disk as well
+    // as over HTTP. The file must assign its array to window[globalName].
+    function loadDataFile(fileName, globalName) {
+      if (!dataPromises[fileName]) {
+        dataPromises[fileName] = new Promise(function (resolve, reject) {
+          if (window[globalName]) {
+            resolve(window[globalName]);
+            return;
+          }
+          var script = document.createElement("script");
+          script.src = SITE_ROOT + "data/" + fileName;
+          script.onload = function () {
+            if (window[globalName]) {
+              resolve(window[globalName]);
+            } else {
+              reject(new Error(fileName + " loaded but did not define " + globalName));
+            }
+          };
+          script.onerror = function () {
+            reject(new Error("Could not load data/" + fileName));
+          };
+          document.head.appendChild(script);
+        });
+      }
+      return dataPromises[fileName];
+    }
 
     function loadProducts() {
-      if (!productsPromise) {
-        productsPromise = new Promise(function (resolve, reject) {
-					if (window.CC_PRODUCTS) {
-						resolve(window.CC_PRODUCTS);
-						return;
-					}
-					var script = document.createElement("script");
-					script.src = SITE_ROOT + "data/products.js";
-					script.onload = function () {
-						if (window.CC_PRODUCTS) {
-							resolve(window.CC_PRODUCTS);
-						} else {
-							reject(new Error("Products data did not load"));
-						}
-					};
-					script.onerror = function () {
-						reject(new Error("Products data did not load"));
-					};
-					document.head.appendChild(script);
-				});
-      }
-      return productsPromise;
+      return loadDataFile("products.js", "CC_PRODUCTS");
+    }
+
+    function loadSlots() {
+      return loadDataFile("slots.js", "CC_SLOTS");
     }
 
     function readBasket() {
@@ -58,6 +69,7 @@
     window.ccData = {
 			SITE_ROOT: SITE_ROOT,
 			loadProducts: loadProducts,
+			loadSlots: loadSlots,
 			readBasket: readBasket,
 			writeBasket: writeBasket,
 			formatPrice: formatPrice,
