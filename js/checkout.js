@@ -191,6 +191,7 @@
 
     function validatePayment() {
         var errors = [];
+        ["card-name", "card-number", "card-expiry", "card-cvc"].forEach(clearFieldError);
 
         var cardName = document.getElementById("card-name").value.trim();
         var cardNumber = document.getElementById("card-number").value.replace(/\s+/g, "");
@@ -253,6 +254,14 @@
     document.getElementById("back-to-contact").addEventListener("click", function (event) {
         showStep(1, "step-contact", "heading-contact");
     })
+
+    document.getElementById("back-to-contact-from-review").addEventListener("click", function () {
+        showStep(1, "step-contact", "heading-contact");
+    });
+
+    document.getElementById("back-to-slot").addEventListener("click", function () {
+        showStep(2, "step-slot", "heading-slot");
+    });
 
     document.getElementById("form-contact").addEventListener("submit", function (event) {
         event.preventDefault();
