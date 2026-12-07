@@ -1,19 +1,66 @@
 /* Layout and component styles. Tokens and base element styles live in base.css. */
 
-header, main, footer {
+header,
+main,
+footer {
   max-width: 1000px;
   margin: auto;
   padding: var(--space-lg);
 }
 
+/* Full-width accent band. White on the accent is 7.7:1 (1.4.3). */
+site-header {
+  display: block;
+  background-color: var(--color-accent);
+  transition: background-color 0.2s, box-shadow 0.2s;
+
+}
+
+@media (min-width: 40rem) and (min-height: 30rem) {
+  site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+}
+
+
+site-header.is-scrolled {
+  background-color: rgba(110, 45, 12, 0.85);
+  /* --color-accent-dark at 85% */
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+site-header a,
+site-header .site-name a {
+  color: var(--color-on-accent);
+}
+
 header {
-  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+
+  nav {
+    flex: 1 1 auto;
+  }
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm) var(--space-lg);
+  justify-content: center;
+
+  a {
+    display: inline-block;
+    padding: var(--space-xs) 0;
+    text-decoration: none;
+  }
+
+
 }
 
 nav a[aria-current="page"] {
@@ -25,12 +72,11 @@ nav a[aria-current="page"] {
 /* Basket link in the header: clearly a target of at least 24x24px (2.5.8) */
 .basket-link {
   display: inline-block;
-  margin-top: var(--space-sm);
+  margin-top: 0;
   padding: var(--space-xs) var(--space-sm);
   min-height: 1.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
   font-weight: bold;
+  text-decoration: none;
 }
 
 /* ---------------------------------------------------------------------------
@@ -73,7 +119,8 @@ nav a[aria-current="page"] {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: var(--radius);
-  order: -1;                 /* photo above the heading visually; heading stays first in the DOM */
+  order: -1;
+  /* photo above the heading visually; heading stays first in the DOM */
 }
 
 .product p {
@@ -96,8 +143,9 @@ nav a[aria-current="page"] {
   border-top: 1px solid var(--color-border);
 }
 
-.product p:not(.variant) + .variant {
-  margin-top: auto;          /* first variant row sits at the bottom so cards line up */
+.product p:not(.variant)+.variant {
+  margin-top: auto;
+  /* first variant row sits at the bottom so cards line up */
 }
 
 .product button {
@@ -112,7 +160,8 @@ label {
   margin-top: var(--space-md);
 }
 
-input, textarea {
+input,
+textarea {
   width: 100%;
   padding: var(--space-sm);
 }
@@ -122,101 +171,127 @@ button {
   padding: var(--space-sm) var(--space-md);
 }
 
-footer {
+/* Footer band matches the header. White on the accent is 7.7:1 (1.4.3). */
+site-footer {
+  display: block;
   margin-top: var(--space-xl);
-  border-top: 1px solid var(--color-border);
-  color: var(--color-text-muted);
+  background-color: var(--color-accent);
+}
+
+footer,
+site-footer a {
+  color: var(--color-on-accent);
+}
+
+/* Copyright on the left, links on the right; they stack on narrow screens (1.4.10). */
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-lg);
+}
+
+footer p {
+  margin: 0;
+}
+
+/* White focus ring on the band, as in the header (2.4.7, 1.4.11). */
+site-footer :focus-visible {
+  outline-color: var(--color-on-accent);
 }
 
 .product-details-body {
   display: flex;
   flex-wrap: wrap;
 
-    .left-column {
-        width: 50%;
-        float: left;
+  .left-column {
+    width: 50%;
+    float: left;
 
-        img {
-          order:initial;
-          width: 100%;
-          height: auto;
-          border-radius: var(--radius);
-        }
+    img {
+      order: initial;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius);
     }
-    .right-column {
-        width: 50%;
-        float: right;
-    }
-   
+  }
+
+  .right-column {
+    width: 50%;
+    float: right;
+  }
+
 }
+
 /* ---------------------------------------------------------------------------
      Basket table
      --------------------------------------------------------------------------- */
-  #basket-table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-  }
+#basket-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
 
-  #basket-table caption {
-    text-align: left;
-    font-weight: bold;
-    padding-bottom: var(--space-sm);
-  }
+#basket-table caption {
+  text-align: left;
+  font-weight: bold;
+  padding-bottom: var(--space-sm);
+}
 
-  #basket-table th,
-  #basket-table td {
-    padding: var(--space-sm) var(--space-md);
-    text-align: left;
-    vertical-align: top;
-    border-bottom: 1px solid var(--color-border);
-  }
+#basket-table th,
+#basket-table td {
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border);
+}
 
-  #basket-table thead th {
-    background-color: var(--color-bg);
-    font-weight: bold;
-  }
+#basket-table thead th {
+  background-color: var(--color-bg);
+  font-weight: bold;
+}
 
-  #basket-table tfoot th,
-  #basket-table tfoot td {
-    border-bottom: 0;
-    font-weight: bold;
-    font-size: var(--font-size-md);
-  }
+#basket-table tfoot th,
+#basket-table tfoot td {
+  border-bottom: 0;
+  font-weight: bold;
+  font-size: var(--font-size-md);
+}
 
-  #basket-table td:nth-child(4),
-  #basket-table tfoot td {
-    text-align: right;
-    white-space: nowrap;
-  }
+#basket-table td:nth-child(4),
+#basket-table tfoot td {
+  text-align: right;
+  white-space: nowrap;
+}
 
-  #basket-table tbody tr:nth-child(even) {
-    background-color: var(--color-bg);
-  }
+#basket-table tbody tr:nth-child(even) {
+  background-color: var(--color-bg);
+}
 
-  #basket-table button {
-    margin-top: 0;
-  }
+#basket-table button {
+  margin-top: 0;
+}
 
-  #basket-allergens {
-    margin-top: var(--space-lg);
-    padding: var(--space-md);
-    border-left: 4px solid var(--color-accent);
-    background-color: var(--color-surface);
-  }
+#basket-allergens {
+  margin-top: var(--space-lg);
+  padding: var(--space-md);
+  border-left: 4px solid var(--color-accent);
+  background-color: var(--color-surface);
+}
 
-  #basket-next a {
-    display: inline-block;
-    margin-top: var(--space-lg);
-    padding: var(--space-sm) var(--space-lg);
-    background-color: var(--color-accent);
-    color: var(--color-on-accent);
-    border-radius: var(--radius);
-    text-decoration: none;
-    font-weight: bold;
-  }
+#basket-next a {
+  display: inline-block;
+  margin-top: var(--space-lg);
+  padding: var(--space-sm) var(--space-lg);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: bold;
+}
 
 /* Count badge inside each Add to basket button. Hidden while empty. */
 .count-badge {
@@ -241,180 +316,188 @@ footer {
 
 /* Show steps in the checkout process (1.3.1, 2.4.6) */
 .steps {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
-    margin: var(--space-md) 0 var(--space-lg);
-    padding: 0;
-    list-style: none;
-    counter-reset: step;
-  }
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0 var(--space-lg);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
 
-  .steps li {
-    flex: 1 1 10rem;
-    padding: var(--space-sm) var(--space-md);
-    border: 2px solid var(--color-border);
-    border-radius: var(--radius);
-    color: var(--color-text-muted);
-    counter-increment: step;
-  }
+.steps li {
+  flex: 1 1 10rem;
+  padding: var(--space-sm) var(--space-md);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  counter-increment: step;
+}
 
-  .steps li::before {
-    content: counter(step) ". ";
-    font-weight: bold;
-  }
+.steps li::before {
+  content: counter(step) ". ";
+  font-weight: bold;
+}
 
-  .steps li[aria-current="step"] {
-    border-color: var(--color-accent);
-    background-color: var(--color-surface);
-    color: var(--color-text);
-    font-weight: bold;
-  }
+.steps li[aria-current="step"] {
+  border-color: var(--color-accent);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-weight: bold;
+}
 
-  .steps li.step-done {
-    border-color: var(--color-accent);
-    color: var(--color-text);
-  }
+.steps li.step-done {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
 
-  .steps li.step-done::after {
-    content: " \2713";
-    color: var(--color-accent);
-  }
- fieldset {
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    padding: var(--space-sm) var(--space-md) var(--space-md);
-    margin: 0 0 var(--space-md);
-  }
+.steps li.step-done::after {
+  content: " \2713";
+  color: var(--color-accent);
+}
 
-  legend {
-    font-weight: bold;
-    padding: 0 var(--space-xs);
-  }
+fieldset {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+  margin: 0 0 var(--space-md);
+}
 
-  .radio {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    margin: var(--space-sm) 0;
-  }
+legend {
+  font-weight: bold;
+  padding: 0 var(--space-xs);
+}
 
-  .radio input {
-    width: 1.5rem;
-    height: 1.5rem;
-    margin: 0;
-  }
+.radio {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: var(--space-sm) 0;
+}
 
-  .radio label {
-    margin: 0;
-  }
-  /* ---------------------------------------------------------------------------
+.radio input {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+}
+
+.radio label {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------------------
      Checkout and confirmation
      --------------------------------------------------------------------------- */
-  /* Readable field widths; still 100% on narrow screens (1.4.10) */
-  #form-contact,
-  #form-payment {
-    max-width: 32rem;
-  }
+/* Readable field widths; still 100% on narrow screens (1.4.10) */
+#form-contact,
+#form-payment {
+  max-width: 32rem;
+}
 
-  #card-expiry,
-  #card-cvc {
-    max-width: 8rem;
-  }
+#card-expiry,
+#card-cvc {
+  max-width: 8rem;
+}
 
-  .hint {
-    margin: var(--space-xs) 0 0;
-    color: var(--color-text-muted);
-  }
+.hint {
+  margin: var(--space-xs) 0 0;
+  color: var(--color-text-muted);
+}
 
-  /* Error text is bold as well as red, so it does not rely on colour (1.4.1) */
-  p.error {
-    margin: var(--space-xs) 0;
-    font-weight: bold;
-  }
+/* Error text is bold as well as red, so it does not rely on colour (1.4.1) */
+p.error {
+  margin: var(--space-xs) 0;
+  font-weight: bold;
+}
 
-  .error-summary {
-    margin: var(--space-md) 0;
-    padding: var(--space-md);
-    border: 2px solid var(--color-error);
-    border-radius: var(--radius);
-    background-color: var(--color-surface);
-  }
+.error-summary {
+  margin: var(--space-md) 0;
+  padding: var(--space-md);
+  border: 2px solid var(--color-error);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
 
-  .error-summary h3 {
-    margin: 0 0 var(--space-sm);
-    color: var(--color-error);
-  }
+.error-summary h3 {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-error);
+}
 
-  .error-summary ul {
-    margin: 0;
-    padding-left: var(--space-lg);
-  }
+.error-summary ul {
+  margin: 0;
+  padding-left: var(--space-lg);
+}
 
-  .error-summary a {
-    color: var(--color-error);
-    font-weight: bold;
-  }
+.error-summary a {
+  color: var(--color-error);
+  font-weight: bold;
+}
 
-  .demo-notice {
-    margin: var(--space-md) 0;
-    padding: var(--space-md);
-    border-left: 4px solid var(--color-accent);
-    background-color: var(--color-surface);
-  }
+.demo-notice {
+  margin: var(--space-md) 0;
+  padding: var(--space-md);
+  border-left: 4px solid var(--color-accent);
+  background-color: var(--color-surface);
+}
 
-  /* Back / Change / Clear: visibly less prominent than the main action */
-  .button-secondary {
-    background-color: var(--color-surface);
-    color: var(--color-accent);
-  }
+/* Back / Change / Clear: visibly less prominent than the main action */
+.button-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+}
 
-  button + button,
-  button + a {
-    margin-left: var(--space-sm);
-  }
+button+button,
+button+a {
+  margin-left: var(--space-sm);
+}
 
-  .radio input:disabled + label {
-    color: var(--color-text-muted);
-  }
+.radio input:disabled+label {
+  color: var(--color-text-muted);
+}
 
-  #review-table {
-    width: 100%;
-    max-width: 40rem;
-    border-collapse: collapse;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-  }
+#review-table {
+  width: 100%;
+  max-width: 40rem;
+  border-collapse: collapse;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
 
-  #review-table caption {
-    text-align: left;
-    font-weight: bold;
-    padding-bottom: var(--space-sm);
-  }
+#review-table caption {
+  text-align: left;
+  font-weight: bold;
+  padding-bottom: var(--space-sm);
+}
 
-  #review-table th,
-  #review-table td {
-    padding: var(--space-sm) var(--space-md);
-    text-align: left;
-    border-bottom: 1px solid var(--color-border);
-  }
+#review-table th,
+#review-table td {
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
 
-  #review-table td:last-child {
-    text-align: right;
-    white-space: nowrap;
-  }
+#review-table td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
 
-  #review-table tfoot th,
-  #review-table tfoot td {
-    border-bottom: 0;
-    font-weight: bold;
-  }
+#review-table tfoot th,
+#review-table tfoot td {
+  border-bottom: 0;
+  font-weight: bold;
+}
 
-  #confirm-lines {
-    padding-left: var(--space-lg);
-  }
+#confirm-lines {
+  padding-left: var(--space-lg);
+}
 
-  #confirm-total {
-    font-size: var(--font-size-md);
-    font-weight: bold;
-  }
+#confirm-total {
+  font-size: var(--font-size-md);
+  font-weight: bold;
+}
+
+#slot-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}

@@ -16,10 +16,15 @@
   var SITE_NAME = "Crust and Crumb";
 
   var NAV_LINKS = [
-    { label: "Home",     href: "index.html" },
+    { label: "Home", href: "pages/products.html" },
     { label: "Products", href: "pages/products.html" },
-    { label: "Cart",  href: "pages/basket.html" },
-    { label: "Contact",  href: "pages/contact.html" }
+    { label: "About Us", href: "pages/about.html" },
+    { label: "Contact", href: "pages/contact.html" }
+  ];
+
+  var FOOTER_LINKS = [
+    { label: "Contact us", href: "pages/contact.html" },
+    { label: "Privacy notice", href: "pages/privacy.html" }
   ];
 
   function isCurrentPage(href) {
@@ -44,7 +49,7 @@
         '  <nav aria-label="Main">\n' +
         "      " + links + "\n" +
         "  </nav>\n" +
-        '  <a class="basket-link" href="' + SITE_ROOT + 'pages/basket.html">Cart, <span class="basket-count">0</span> items</a>\n' +
+        '  <a class="basket-link" href="' + SITE_ROOT + 'pages/basket.html">Basket, <span class="basket-count">0</span> items</a>\n' +
         "</header>";
 
       updateBasketCount();
@@ -53,10 +58,17 @@
 
   class SiteFooter extends HTMLElement {
     connectedCallback() {
+      var links = FOOTER_LINKS.map(function (link) {
+        var current = isCurrentPage(link.href) ? ' aria-current="page"' : "";
+        return '<a href="' + SITE_ROOT + link.href + '"' + current + ">" + link.label + "</a>";
+      }).join("\n      ");
+
       this.innerHTML =
         "<footer>\n" +
-        "  <p>" + SITE_NAME + "</p>\n" +
-        '  <p><a href="' + SITE_ROOT + 'pages/privacy.html">Privacy notice</a></p>\n' +
+        "  <p>&copy; 2026 " + SITE_NAME + "</p>\n" +
+        '  <nav aria-label="Footer">\n' +
+        "      " + links + "\n" +
+        "  </nav>\n" +
         "</footer>";
     }
   }
@@ -80,6 +92,17 @@
   }
 
   document.addEventListener("cc:basket-updated", updateBasketCount);
+
+  // Adds the "is-scrolled" class to the header once the page has been
+  // scrolled, so CSS can darken it. The class is visual only.
+  function updateHeaderScrolled() {
+    var header = document.querySelector("site-header");
+    if (header) {
+      header.classList.toggle("is-scrolled", window.scrollY > 0);
+    }
+  }
+
+  window.addEventListener("scroll", updateHeaderScrolled, { passive: true });
 
   customElements.define("site-header", SiteHeader);
   customElements.define("site-footer", SiteFooter);
