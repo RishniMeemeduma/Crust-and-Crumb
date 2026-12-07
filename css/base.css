@@ -5,6 +5,7 @@
   --color-text:        #2B1D14;  /* 15.4:1 on bg, 16.2:1 on surface */
   --color-text-muted:  #5A4A3F;  /*  8.0:1 on bg */
   --color-accent:      #8A3B12;  /*  7.3:1 on bg; white text on it 7.7:1 */
+  --color-accent-dark: #6E2D0C;  /* scrolled header; white text on it about 10:1 */
   --color-on-accent:   #FFFFFF;
   --color-error:       #B3261E;  /*  6.2:1 on bg; white text on it 6.5:1 */
   --color-on-error:    #FFFFFF;

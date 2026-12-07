@@ -291,6 +291,23 @@
         showStep(2, "step-slot", "heading-slot");
     });
 
+    // Expiry date: keep digits only and put the slash in after the month,
+    var expiryInput = document.getElementById("card-expiry");
+    expiryInput.addEventListener("input", function (event) {
+        var digits = expiryInput.value.replace(/\D/g, "");
+        if (digits.length > 4) {
+            digits = digits.slice(0, 4);
+        }
+        var deleting = event.inputType && event.inputType.indexOf("delete") === 0;
+        if (digits.length > 2) {
+            expiryInput.value = digits.slice(0, 2) + "/" + digits.slice(2);
+        } else if (digits.length === 2 && !deleting) {
+            expiryInput.value = digits + "/";
+        } else {
+            expiryInput.value = digits;
+        }
+    });
+
     document.getElementById("form-contact").addEventListener("submit", function (event) {
         event.preventDefault();
         var errors = ValidateContactForm();
