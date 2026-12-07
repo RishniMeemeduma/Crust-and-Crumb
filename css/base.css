@@ -60,7 +60,6 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
-/* One visible focus style for everything keyboard-reachable (2.4.7, 2.4.11) */
 :focus-visible {
   outline: var(--focus-ring);
   outline-offset: 2px;
@@ -106,7 +105,6 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] {
     transform: none;
   }
 
-  /* Shop name in the header is a link, not a heading (1.3.1, 2.4.6) */
   .site-name {
     margin: 0;
     font-size: var(--font-size-xl);
@@ -128,13 +126,11 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] {
     white-space: nowrap;
     border: 0;
   }
-  /* Images never force horizontal scrolling (1.4.10) */
   img {
     max-width: 100%;
     height: auto;
   }
 
-  /* Respect the user's motion preference, ready for any future transitions (2.3.3) */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
@@ -143,8 +139,7 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] {
       scroll-behavior: auto !important;
     }
   }
-/* Disabled controls look unavailable, with the reason given in their text
-   rather than by colour alone (1.4.1). */
+
 button:disabled {
   background-color: var(--color-surface);
   color: var(--color-text-muted);

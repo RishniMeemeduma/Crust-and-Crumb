@@ -37,6 +37,10 @@ site-header .site-name a {
   color: var(--color-on-accent);
 }
 
+site-header :focus-visible {
+  outline-color: var(--color-on-accent);
+}
+
 header {
   display: flex;
   flex-wrap: wrap;

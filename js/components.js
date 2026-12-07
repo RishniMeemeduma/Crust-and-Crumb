@@ -16,7 +16,7 @@
   var SITE_NAME = "Crust and Crumb";
 
   var NAV_LINKS = [
-    { label: "Home", href: "pages/products.html" },
+    { label: "Home", href: "index.html" },
     { label: "Products", href: "pages/products.html" },
     { label: "About Us", href: "pages/about.html" },
     { label: "Contact", href: "pages/contact.html" }
@@ -24,7 +24,8 @@
 
   var FOOTER_LINKS = [
     { label: "Contact us", href: "pages/contact.html" },
-    { label: "Privacy notice", href: "pages/privacy.html" }
+    { label: "Privacy notice", href: "pages/privacy.html" },
+    { label: "Accessibility statement", href: "pages/accessibility.html" }
   ];
 
   function isCurrentPage(href) {
@@ -45,7 +46,7 @@
       this.innerHTML =
         '<a class="skip-link" href="#main">Skip to main content</a>\n' +
         "<header>\n" +
-        '  <p class="site-name"><a href="' + SITE_ROOT + 'index.html">' + SITE_NAME + "</a></p>\n" +
+        '  <h1 class="site-name"><a href="' + SITE_ROOT + 'index.html">' + SITE_NAME + "</a></h1>\n" +
         '  <nav aria-label="Main">\n' +
         "      " + links + "\n" +
         "  </nav>\n" +
