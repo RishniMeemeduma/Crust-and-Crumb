@@ -21,13 +21,6 @@
 
 <site-footer></site-footer>
 
-<script>
-  document.getElementById("test-add").addEventListener("click", function () {
-    var lines = ccData.readBasket();
-    lines.push({ productId: "p001", variantId: "p001-small", qty: 1 });
-    ccData.writeBasket(lines);
-    announce("Item added. " + lines.length + " items in your basket.");
-  });
-</script>
+
 </body>
 </html>
