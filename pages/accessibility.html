@@ -1,10 +1,9 @@
-
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Crust and Crumb | About Us</title>
+  <title>Crust and Crumb | Accessibility statement</title>
   <link rel="stylesheet" href="../css/main.css">
   <script src="../js/components.js" defer></script>
 </head>
@@ -13,9 +12,69 @@
 <site-header></site-header>
 
 <main id="main" tabindex="-1">
-  <h1>Accessibility Statement</h1>
+  <h1>Accessibility statement</h1>
+  <p>Last updated: 13 December 2026</p>
 
-  <p>Welcome to Crust and Crumb! We are a family-owned bakery dedicated to creating the finest baked goods with the highest quality ingredients.</p>
+  <p class="demo-notice"><strong>This is a demonstration site.</strong> It is a student prototype of a
+    click-and-collect bakery. No real orders are taken.</p>
+
+  <p>We want as many people as possible to be able to browse our products and place an order. This
+    statement says what should work, what does not work yet, and how the site was tested.</p>
+
+  <h2>How accessible this site is</h2>
+  <p>This site was designed to meet the Web Content Accessibility Guidelines (WCAG) version 2.2 at
+    Level AA. It is <strong>partially conformant</strong>. That means most of the site meets the
+    standard, but the parts listed under "Known issues" do not, and some testing has not been done.</p>
+
+  <h2>What you should be able to do</h2>
+  <ul>
+    <li>Use the whole site with a keyboard, including placing an order.</li>
+    <li>Skip straight to the main content with the first Tab press on any page.</li>
+    <li>See clearly which link, button or field has keyboard focus.</li>
+    <li>Zoom in to 400% or use a narrow screen without scrolling sideways.</li>
+    <li>Read allergen information as text on the product, basket, review and confirmation pages. It is
+      never shown by an icon or colour alone.</li>
+    <li>Hear basket changes and form errors announced by a screen reader.</li>
+    <li>Take as long as you need. Nothing on the site times out.</li>
+    <li>Use the site with animation reduced, if you have asked for that in your device settings.</li>
+  </ul>
+
+  <h2>Known issues</h2>
+  <ul>
+    <li>The header, the footer and the product lists need JavaScript. Without it you will not see the
+      navigation or the products.</li>
+    <li>In the checkout, required fields are marked with an asterisk (*) and the page does not explain
+      what the asterisk means. Your name, phone number and email address are all required.</li>
+    <li>The example text inside the checkout contact fields disappears when you start typing. The same
+      guidance is given in the hint under each label.</li>
+    <li>The contact form is not connected. It does not check what you enter or confirm that a message
+      was sent.</li>
+    <li>You can add more of an item to your basket than is in stock, and the site does not tell you.</li>
+  </ul>
+
+  <h2>How this site was tested</h2>
+  <p>The site was tested by the students who built it, between 24 November and 13 December 2026.</p>
+  <ul>
+    <li>Automated checks with Lighthouse and the WAVE browser extension.</li>
+    <li>Colour contrast of every text, border and focus colour with the WebAIM Contrast Checker.</li>
+    <li>Keyboard checks of the skip link and of focus staying visible below the fixed header.</li>
+  </ul>
+  <p>Automated tools find only some accessibility problems, so a pass in those tools does not mean the
+    site is fully accessible.</p>
+
+  <h3>What has not been tested</h3>
+  <ul>
+    <li>The site has not been tested with a screen reader.</li>
+    <li>The site has not been tested by disabled people.</li>
+    <li>The site has not been tested with voice control or screen magnification software.</li>
+  </ul>
+
+  <h2>Reporting a problem</h2>
+  <p>If this were a live shop, you could tell us about a problem by phone, by email or in the shop, and
+    we would reply within five working days. The <a href="contact.html">contact page</a> shows how that
+    would work, but it does not send messages on this demonstration site.</p>
+  <p>If a real business does not deal with an accessibility problem, you can get advice from the
+    Equality Advisory and Support Service.</p>
 </main>
 
 <site-footer></site-footer>
