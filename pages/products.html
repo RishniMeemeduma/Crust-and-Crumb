@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crust and Crumb | Products</title>
   <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/catalogue.css">
   <script src="../js/components.js" defer></script>
   <script src="../js/announce.js" defer></script>
   <script src="../js/data.js" defer></script>
@@ -15,7 +16,44 @@
 <site-header></site-header>
 
   <main id="main" tabindex="-1">
-    <p id="products-status">Loading products…</p>
+    <h1>Product catalogue</h1>
+    <p>Browse our bakery and deli products, choose a size and add items to your basket.</p>
+    <form id="catalogue-filters" class="catalogue-filters" aria-label="Filter products">
+      <div class="catalogue-fields">
+        <div><label for="product-search">Search products</label>
+        <input type="search" id="product-search" placeholder="Search by name or description"></div>
+        <div><label for="product-category">Category</label>
+        <select id="product-category">
+          <option value="">All categories</option>
+          <option value="bread">Bread</option>
+          <option value="pastry">Pastries</option>
+          <option value="cake">Cakes</option>
+          <option value="deli">Deli</option>
+        </select></div>
+      </div>
+      <fieldset aria-describedby="allergen-help">
+        <legend>Exclude allergens</legend>
+        <p id="allergen-help">Products that contain or may contain selected allergens are excluded. This demonstration uses sample allergen data and cannot guarantee food safety.</p>
+        <div class="allergen-options">
+          <label><input type="checkbox" name="exclude-allergen" value="celery"> Celery</label>
+          <label><input type="checkbox" name="exclude-allergen" value="gluten"> Cereals containing gluten</label>
+          <label><input type="checkbox" name="exclude-allergen" value="crustaceans"> Crustaceans</label>
+          <label><input type="checkbox" name="exclude-allergen" value="eggs"> Eggs</label>
+          <label><input type="checkbox" name="exclude-allergen" value="fish"> Fish</label>
+          <label><input type="checkbox" name="exclude-allergen" value="lupin"> Lupin</label>
+          <label><input type="checkbox" name="exclude-allergen" value="milk"> Milk</label>
+          <label><input type="checkbox" name="exclude-allergen" value="molluscs"> Molluscs</label>
+          <label><input type="checkbox" name="exclude-allergen" value="mustard"> Mustard</label>
+          <label><input type="checkbox" name="exclude-allergen" value="nuts"> Tree nuts</label>
+          <label><input type="checkbox" name="exclude-allergen" value="peanuts"> Peanuts</label>
+          <label><input type="checkbox" name="exclude-allergen" value="sesame"> Sesame</label>
+          <label><input type="checkbox" name="exclude-allergen" value="soya"> Soya</label>
+          <label><input type="checkbox" name="exclude-allergen" value="sulphites"> Sulphites</label>
+        </div>
+      </fieldset>
+      <button type="reset">Clear all filters</button>
+    </form>
+    <p id="products-status" role="status" aria-atomic="true">Loading products…</p>
     <div class="products" id="products-list"></div>
   </main>
 

@@ -3,11 +3,19 @@
     var list = document.getElementById("products-list");
     var status = document.getElementById("products-status");
 
+    var filters = document.getElementById("catalogue-filters");
+    var search = document.getElementById("product-search");
+    var category = document.getElementById("product-category");
+    var allProducts = [];
+    var loaded = false;
+
     function allergenText(product) {
       var names = Object.keys(product.allergens).filter(function (name) {
         return product.allergens[name];
       });
-      return names.length ? "Contains: " + names.join(", ") : "No declared allergens";
+      var contains = names.length ? "Contains: " + names.join(", ") : "No declared allergens";
+      var mayContain = product.mayContain || [];
+      return contains + ". " + (mayContain.length ? "May contain: " + mayContain.join(", ") + "." : "No additional may-contain allergens declared.");
     }
 
     function addToBasket(product, variant) {
@@ -105,10 +113,37 @@
       list.appendChild(item);
     }
 
-    data.loadProducts().then(function (products) {
-      status.hidden = true;
-      products.forEach(renderProduct);
+    // Filter the central product data without changing the basket or product records.
+    function applyFilters() {
+      if (!loaded) return;
+      var query = search.value.trim().toLowerCase();
+      var excluded = Array.from(filters.querySelectorAll('input[name="exclude-allergen"]:checked')).map(function (input) {
+        return input.value;
+      });
+      var matches = allProducts.filter(function (product) {
+        var text = (product.name + " " + product.description).toLowerCase();
+        return text.indexOf(query) !== -1 &&
+          (!category.value || product.category === category.value) &&
+          !data.allergenNames(product).some(function (name) {
+            return excluded.indexOf(name) !== -1;
+          });
+      });
+      list.replaceChildren();
+      matches.forEach(renderProduct);
       refreshCounts();
+      status.textContent = matches.length === 0 ? "No products match your filters. Try clearing or changing them." :
+        "Showing " + matches.length + " of " + allProducts.length + " products.";
+    }
+
+    filters.addEventListener("submit", function (event) { event.preventDefault(); applyFilters(); });
+    search.addEventListener("input", applyFilters);
+    filters.addEventListener("change", applyFilters);
+    filters.addEventListener("reset", function () { setTimeout(applyFilters, 0); });
+
+    data.loadProducts().then(function (products) {
+      allProducts = products;
+      loaded = true;
+      applyFilters();
     }).catch(function () {
       status.textContent = "We could not load the products. Please try again later.";
     });
