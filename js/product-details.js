@@ -1,132 +1,303 @@
+
 (function () {
   var data = window.ccData;
-  var body = document.getElementById("product-details");
-  var imageContainer = document.getElementById("product-image");
-  var detailsContainer = document.getElementById("product-details-data");
-  var pageHeading = document.getElementById("product-name");
-  var status = document.getElementById("product-status");
+  var status = document.getElementById('product-status');
+  var details = document.getElementById('product-details-data');
+  var panel = document.getElementById('product-details');
+  var imageContainer = document.getElementById('product-image');
+  var pageHeading = document.getElementById('product-heading') ||
+                    document.getElementById('product-name');
+  var controls = [];
 
-  // Small helper: make an element with text and add it to the details column.
-  function addText(tagName, text, className) {
-    var element = document.createElement(tagName);
+  // Create an element with text without injecting HTML.
+  function append(parent, tag, text, className) {
+    var element = document.createElement(tag);
     element.textContent = text;
+
     if (className) {
       element.className = className;
     }
-    detailsContainer.appendChild(element);
+
+    parent.appendChild(element);
     return element;
+  }
+
+  function quantity(lines, product, variant) {
+    return lines.filter(function (line) {
+      return line.productId === product.id &&
+             line.variantId === variant.id;
+    }).reduce(function (total, line) {
+      return total + line.qty;
+    }, 0);
+  }
+
+  // Keep visible counts and accessible basket badges
+  // synchronised with the basket in storage.
+  function refreshCounts() {
+    var lines = data.readBasket();
+
+    controls.forEach(function (control) {
+      var qty = quantity(
+        lines,
+        control.product,
+        control.variant
+      );
+
+      control.count.textContent = qty + ' in basket';
+
+      control.badge.textContent = qty > 0
+        ? String(qty)
+        : '';
+
+      control.badgeSuffix.textContent = qty > 0
+        ? ' in basket'
+        : '';
+
+      control.button.disabled =
+        control.variant.stock === 0;
+
+      control.button.setAttribute(
+        'aria-disabled',
+        String(qty >= control.variant.stock)
+      );
+    });
   }
 
   function addToBasket(product, variant) {
     var lines = data.readBasket();
-    var existing = lines.find(function (line) { return line.variantId === variant.id; });
+    var qty = quantity(lines, product, variant);
+
+    // Prevent quantities from exceeding available stock.
+    if (qty >= variant.stock) {
+      window.announce(
+        'No more stock available for ' +
+        variant.label + '.'
+      );
+      return;
+    }
+
+    var existing = lines.find(function (line) {
+      return line.productId === product.id &&
+             line.variantId === variant.id;
+    });
+
     if (existing) {
       existing.qty += 1;
     } else {
-      lines.push({ productId: product.id, variantId: variant.id, qty: 1 });
+      lines.push({
+        productId: product.id,
+        variantId: variant.id,
+        qty: 1
+      });
     }
-    data.writeBasket(lines);
-    var qty = existing ? existing.qty : 1;
-    // Spoken confirmation (4.1.3), same wording as the products page.
-    window.announce(product.name + ", " + variant.label + " added. " + qty + " in basket.");
-  }
 
-  // Make every count badge match the basket in storage.
-  function refreshCounts() {
-    var lines = data.readBasket();
-    document.querySelectorAll(".count-badge").forEach(function (badge) {
-      var line = lines.find(function (l) { return l.variantId === badge.getAttribute("data-variant"); });
-      badge.textContent = line ? String(line.qty) : "";
-      // The hidden suffix turns "2" into "2 in basket" for screen readers.
-      badge.nextSibling.textContent = line ? " in basket" : "";
-    });
+    try {
+      data.writeBasket(lines);
+    } catch (error) {
+      window.announce(
+        'Unable to save your basket. Please try again.',
+        'assertive'
+      );
+      return;
+    }
+
+    refreshCounts();
+
+    // Spoken confirmation supporting WCAG 4.1.3.
+    window.announce(
+      product.name + ', ' +
+      variant.label + ' added. ' +
+      (qty + 1) + ' in basket.'
+    );
   }
 
   function renderVariant(product, variant) {
-    var row = document.createElement("p");
-    row.className = "variant";
-    row.textContent = variant.label + ", " + data.formatPrice(variant.price) + " ";
+    var row = append(
+      details,
+      'div',
+      '',
+      'detail-variant'
+    );
 
-    var button = document.createElement("button");
-    button.type = "button";
+    append(
+      row,
+      'h3',
+      variant.label + ' — ' +
+      data.formatPrice(variant.price)
+    );
+
+    // Stock information is communicated using text,
+    // rather than colour alone (WCAG 1.4.1).
+    append(
+      row,
+      'p',
+      variant.stock > 0
+        ? 'In stock: ' + variant.stock
+        : 'Out of stock'
+    );
+
+    var button = append(
+      row,
+      'button',
+      variant.stock > 0
+        ? 'Add to basket'
+        : 'Out of stock'
+    );
+
+    button.type = 'button';
+
     if (variant.stock > 0) {
-      button.textContent = "Add to basket";
-      button.addEventListener("click", function () { addToBasket(product, variant); });
+      button.addEventListener('click', function () {
+        addToBasket(product, variant);
+      });
     } else {
-      // The reason is in the text, not shown by colour alone (1.4.1).
-      button.textContent = "Out of stock";
       button.disabled = true;
     }
 
-    var badge = document.createElement("span");
-    badge.className = "count-badge";
-    badge.setAttribute("data-variant", variant.id);
-    var badgeSuffix = document.createElement("span");
-    badgeSuffix.className = "visually-hidden";
-    button.appendChild(badge);
-    button.appendChild(badgeSuffix);
+    // Preserve the existing basket count badge.
+    var badge = append(
+      button,
+      'span',
+      '',
+      'count-badge'
+    );
 
-    // Hidden product and size, so each button has a unique name (2.4.6)
-    // that still starts with its visible text (2.5.3).
-    var hiddenDetail = document.createElement("span");
-    hiddenDetail.className = "visually-hidden";
-    hiddenDetail.textContent = ": " + product.name + ", " + variant.label;
-    button.appendChild(hiddenDetail);
+    badge.setAttribute('data-variant', variant.id);
 
-    row.appendChild(button);
-    detailsContainer.appendChild(row);
+    var badgeSuffix = append(
+      button,
+      'span',
+      '',
+      'visually-hidden'
+    );
+
+    // Unique button names that retain the visible label
+    // (WCAG 2.4.6 and 2.5.3).
+    append(
+      button,
+      'span',
+      ': ' + product.name + ', ' + variant.label,
+      'visually-hidden'
+    );
+
+    var count = append(
+      row,
+      'span',
+      '',
+      'detail-count'
+    );
+
+    // Avoid announcing the same quantity twice.
+    count.setAttribute('aria-hidden', 'true');
+
+    controls.push({
+      product: product,
+      variant: variant,
+      button: button,
+      badge: badge,
+      badgeSuffix: badgeSuffix,
+      count: count
+    });
   }
 
-  function renderProductDetails(product) {
-    // The product name is the page's main heading and its title (2.4.2, 2.4.6).
+  function render(product) {
+    // Product-specific heading and document title
+    // (WCAG 2.4.2 and 2.4.6).
     pageHeading.textContent = product.name;
-    document.title = "Crust and Crumb | " + product.name;
+    document.title = product.name + ' | Crust and Crumb';
 
-    var image = document.createElement("img");
+    var image = document.createElement('img');
     image.src = data.SITE_ROOT + product.image;
     image.alt = product.alt;
     imageContainer.appendChild(image);
 
-    addText("p", product.description);
+    append(details, 'p', product.description);
 
-    // Allergens as text, with "contains" and "may contain" kept apart
-    // (Food Information Regulations 2014; 1.1.1, 1.4.1).
-    addText("h2", "Allergens");
-    var contains = Object.keys(product.allergens || {}).filter(function (name) {
+    var allergens = append(
+      details,
+      'section',
+      '',
+      'detail-allergens'
+    );
+
+    append(allergens, 'h2', 'Allergen information');
+
+    // Keep declared allergens and potential allergens
+    // separate and communicate them using text.
+    var contains = Object.keys(
+      product.allergens || {}
+    ).filter(function (name) {
       return product.allergens[name];
     });
-    addText("p", contains.length ? "Contains: " + contains.join(", ") + "." : "No declared allergens.");
-    if (product.mayContain && product.mayContain.length) {
-      addText("p", "May contain: " + product.mayContain.join(", ") + ".");
-    }
+
+    append(
+      allergens,
+      'p',
+      'Contains: ' +
+      (contains.length
+        ? contains.join(', ')
+        : 'No declared allergens')
+    );
+
+    append(
+      allergens,
+      'p',
+      'May contain: ' +
+      ((product.mayContain || []).length
+        ? product.mayContain.join(', ')
+        : 'None listed')
+    );
+
+    // Preserve dietary suitability information.
     if (product.dietary && product.dietary.length) {
-      addText("p", "Suitable for: " + product.dietary.join(", ") + ".");
+      append(
+        allergens,
+        'p',
+        'Suitable for: ' +
+        product.dietary.join(', ') + '.'
+      );
     }
 
-    addText("h2", "Sizes and prices");
+    append(
+      allergens,
+      'p',
+      'Prototype information only. Absence of a ' +
+      'listed allergen does not guarantee safety.'
+    );
+
+    append(details, 'h2', 'Sizes and availability');
+
     product.variants.forEach(function (variant) {
       renderVariant(product, variant);
     });
 
-    body.hidden = false;
     refreshCounts();
+    panel.hidden = false;
+    status.textContent = '';
   }
 
-  var params = new URLSearchParams(window.location.search);
-  var productId = params.get("id");
+  // writeBasket() fires this event when the basket is saved.
+  document.addEventListener(
+    'cc:basket-updated',
+    refreshCounts
+  );
 
-  if (!productId) {
-    status.textContent = "No product was selected. Go back to the products page and choose one.";
+  var id = new URLSearchParams(
+    window.location.search
+  ).get('id');
+
+  if (!id) {
+    status.textContent =
+      'No product selected. Please return to the ' +
+      'catalogue and choose a product.';
     return;
   }
 
-  data.loadProductDetails(productId).then(function (product) {
-    status.hidden = true;
-    renderProductDetails(product);
-  }).catch(function () {
-    status.textContent = "Sorry, that product could not be found. Go back to the products page and choose one.";
-  });
-
-  // writeBasket() fires this event every time the basket is saved.
-  document.addEventListener("cc:basket-updated", refreshCounts);
+  data.loadProductDetails(id)
+    .then(render)
+    .catch(function () {
+      status.textContent =
+        'Product details could not be loaded. ' +
+        'Please return to the catalogue.';
+    });
 })();

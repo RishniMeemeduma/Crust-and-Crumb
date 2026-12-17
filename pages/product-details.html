@@ -1,31 +1,51 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crust and Crumb | Product details</title>
+
   <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/product-details.css">
+
   <script src="../js/components.js" defer></script>
   <script src="../js/announce.js" defer></script>
   <script src="../js/data.js" defer></script>
   <script src="../js/product-details.js" defer></script>
 </head>
+
 <body>
+  <site-header></site-header>
 
-<site-header></site-header>
+  <main id="main" tabindex="-1" class="detail-page">
 
-  <main id="main" tabindex="-1">
-    <p><a href="products.html">Back to all products</a></p>
-    <h1 id="product-name">Product details</h1>
-    <p id="product-status">Loading product details…</p>
+    <p>
+      <a href="products.html">Back to product catalogue</a>
+    </p>
 
-    <div class="product-details-body" id="product-details" hidden>
-      <div class="left-column" id="product-image"></div>
-      <div class="right-column" id="product-details-data"></div>
+    <h1 id="product-heading">Product details</h1>
+
+    <p id="product-status" role="status">
+      Loading product details…
+    </p>
+
+    <div id="product-details"
+         class="product-details-body detail-grid"
+         hidden>
+
+      <div id="product-image" class="left-column"></div>
+
+      <div id="product-details-data" class="right-column"></div>
+
     </div>
+
+    <p>
+      <a href="basket.html">View basket</a>
+    </p>
+
   </main>
 
-<site-footer></site-footer>
-
+  <site-footer></site-footer>
 </body>
 </html>
