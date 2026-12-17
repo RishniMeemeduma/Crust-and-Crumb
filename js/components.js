@@ -46,7 +46,7 @@
       this.innerHTML =
         '<a class="skip-link" href="#main">Skip to main content</a>\n' +
         "<header>\n" +
-        '  <h1 class="site-name"><a href="' + SITE_ROOT + 'index.html">' + SITE_NAME + "</a></h1>\n" +
+        '  <p class="site-name"><a href="' + SITE_ROOT + 'index.html">' + SITE_NAME + "</a></p>\n" +
         '  <nav aria-label="Main">\n' +
         "      " + links + "\n" +
         "  </nav>\n" +

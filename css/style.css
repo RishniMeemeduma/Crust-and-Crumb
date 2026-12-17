@@ -205,27 +205,56 @@ site-footer :focus-visible {
   outline-color: var(--color-on-accent);
 }
 
+/* ---------------------------------------------------------------------------
+   Product details
+   One column first; photo beside the details only when there is room, so
+   nothing scrolls sideways at 320px or 400% zoom (1.4.10).
+   --------------------------------------------------------------------------- */
 .product-details-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+/* Setting display above would otherwise cancel the hidden attribute. */
+.product-details-body[hidden] {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .product-details-body {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.product-details-body img {
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+.product-details-body h2 {
+  font-size: var(--font-size-md);
+  margin: var(--space-lg) 0 var(--space-sm);
+}
+
+.product-details-body p {
+  margin: 0 0 var(--space-sm);
+}
+
+/* One row per size: label and price on the left, button on the right. */
+.product-details-body .variant {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+}
 
-  .left-column {
-    width: 50%;
-    float: left;
-
-    img {
-      order: initial;
-      width: 100%;
-      height: auto;
-      border-radius: var(--radius);
-    }
-  }
-
-  .right-column {
-    width: 50%;
-    float: right;
-  }
-
+.product-details-body button {
+  margin-top: 0;
 }
 
 /* ---------------------------------------------------------------------------
