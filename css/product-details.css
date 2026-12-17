@@ -1,0 +1,9 @@
+.detail-page .detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-xl); align-items: start; }
+.detail-page .detail-grid[hidden] { display: none; }
+.detail-page #product-image img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.detail-page .detail-allergens, .detail-page .detail-variant { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-md); margin-block: var(--space-md); overflow-wrap: anywhere; }
+.detail-page .detail-allergens h2, .detail-page .detail-variant h3 { margin-top: 0; }
+.detail-page button { min-height: 44px; padding: .5rem 1rem; }
+.detail-page button[aria-disabled="true"] { background: var(--color-text-muted); border-color: var(--color-text-muted); cursor: not-allowed; }
+.detail-page .detail-count { display: inline-block; margin: .5rem; }
+@media (max-width: 700px) { .detail-page .detail-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } }
